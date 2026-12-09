@@ -1,0 +1,11 @@
+{
+  "items": [
+    { "id": 1, "name": "Dell Latitude 5540", "category": "LAPTOP" },
+    { "id": 2, "name": "MacBook Air M2", "category": "LAPTOP" },
+    { "id": 3, "name": "Canon EOS 250D", "category": "CAMERA" },
+    { "id": 4, "name": "Sony ZV-E10", "category": "CAMERA" },
+    { "id": 5, "name": "Micro Rode NT-USB", "category": "AUDIO" },
+    { "id": 6, "name": "Casque Sony WH-1000XM4", "category": "AUDIO" }
+  ],
+  "loans": []
+}

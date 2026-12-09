@@ -1,0 +1,83 @@
+@base = http://localhost:3000/api/v1
+
+### 0. Liste des objets (pour récupérer les id)
+# @name items
+GET {{base}}/items
+
+### Connexion étudiant 1
+# @name login1
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "etudiant1@campus.ma", "password": "etud123" }
+
+### Connexion étudiant 2
+# @name login2
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "etudiant2@campus.ma", "password": "etud123" }
+
+### Connexion admin
+# @name loginAdmin
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@campus.ma", "password": "admin123" }
+
+### ---- Variables récupérées automatiquement ----
+@token1 = {{login1.response.body.accessToken}}
+@token2 = {{login2.response.body.accessToken}}
+@tokenAdmin = {{loginAdmin.response.body.accessToken}}
+@itemA = {{items.response.body.$.data[0].id}}
+@itemB = {{items.response.body.$.data[1].id}}
+@itemC = {{items.response.body.$.data[2].id}}
+
+### 1. 📸 Emprunt réussi → 201
+# @name emprunt1
+POST {{base}}/items/{{itemA}}/loans
+Authorization: Bearer {{token1}}
+
+### 2. 📸 Objet déjà prêté (étudiant 2 veut le même) → 409 ITEM_UNAVAILABLE
+POST {{base}}/items/{{itemA}}/loans
+Authorization: Bearer {{token2}}
+
+### 3. Deuxième emprunt de l'étudiant 1 → 201
+POST {{base}}/items/{{itemB}}/loans
+Authorization: Bearer {{token1}}
+
+### 4. 📸 Troisième emprunt de l'étudiant 1 → 409 LOAN_LIMIT
+POST {{base}}/items/{{itemC}}/loans
+Authorization: Bearer {{token1}}
+
+### 5. 📸 Retour par un AUTRE étudiant → 403
+POST {{base}}/loans/{{emprunt1.response.body.id}}/return
+Authorization: Bearer {{token2}}
+
+### 6. Retour par l'emprunteur → 200
+POST {{base}}/loans/{{emprunt1.response.body.id}}/return
+Authorization: Bearer {{token1}}
+
+### 7. Mes prêts (étudiant 1)
+GET {{base}}/me/loans
+Authorization: Bearer {{token1}}
+
+### 8. Ajout d'objet par un étudiant → 403
+POST {{base}}/items
+Authorization: Bearer {{token1}}
+Content-Type: application/json
+
+{ "name": "GoPro Hero 12", "category": "CAMERA" }
+
+### 9. Ajout d'objet par l'admin → 201
+POST {{base}}/items
+Authorization: Bearer {{tokenAdmin}}
+Content-Type: application/json
+
+{ "name": "GoPro Hero 12", "category": "CAMERA" }
+
+### 10. Inscription → 201 (rôle STUDENT imposé)
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{ "email": "nouveau@campus.ma", "name": "Nouveau", "password": "secret123", "role": "ADMIN" }

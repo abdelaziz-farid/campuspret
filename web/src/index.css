@@ -1,0 +1,19 @@
+:root { font-family: system-ui, Arial, sans-serif; color: #1a1a1a; background: #ffffff; line-height: 1.5; }
+body { margin: 0; }
+header { background: #1e3a5f; padding: 0.75rem 1.5rem; }
+nav { display: flex; gap: 1rem; align-items: center; }
+nav a { color: #ffffff; text-decoration: none; font-weight: 600; padding: 0.25rem 0.5rem; border-radius: 4px; }
+nav a.active { background: #ffffff; color: #1e3a5f; }
+nav button { margin: 0 0 0 auto; border: 1px solid #ffffff; }
+main { max-width: 800px; margin: 0 auto; padding: 1.5rem; }
+label { display: block; font-weight: 600; margin-top: 0.75rem; }
+input, select { font-size: 1rem; padding: 0.4rem; border: 1px solid #555555; border-radius: 4px; }
+button { font-size: 1rem; padding: 0.5rem 1rem; margin-top: 0.75rem; background: #1e3a5f; color: #ffffff; border: none; border-radius: 4px; cursor: pointer; }
+button:disabled { opacity: 0.6; }
+ul.liste { list-style: none; padding: 0; }
+ul.liste li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border: 1px solid #cccccc; border-radius: 6px; padding: 0.75rem; margin-bottom: 0.5rem; }
+.dispo { color: #1b5e20; font-weight: 600; }
+.indispo { color: #b00020; font-weight: 600; }
+.erreur { background: #fdecea; color: #8a1c1c; border: 1px solid #b00020; padding: 0.75rem; border-radius: 4px; font-weight: 600; }
+.succes { background: #e8f5e9; color: #1b5e20; border: 1px solid #1b5e20; padding: 0.75rem; border-radius: 4px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f5a623; outline-offset: 2px; }
